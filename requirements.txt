@@ -1,0 +1,6 @@
+flask
+gunicorn
+qrcode[pil]
+pillow
+opencv-python-headless
+numpy

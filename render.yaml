@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: qr-studio
+    runtime: python
+    plan: starter            # persistent disks need a paid plan
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DATA_DIR
+        value: /var/data
+      # - key: BASE_URL       # uncomment after adding your custom domain
+      #   value: https://go.yourbrand.com
+    disk:
+      name: qr-data
+      mountPath: /var/data
+      sizeGB: 1
